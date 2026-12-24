@@ -1,0 +1,54 @@
+package com.shikhilrane.testing.TestingApplication.controllers;
+
+import com.shikhilrane.testing.TestingApplication.dto.EmployeeDto;
+import com.shikhilrane.testing.TestingApplication.services.EmployeeService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/employees")
+@RequiredArgsConstructor
+public class EmployeeController {
+
+    private final EmployeeService employeeService;
+
+    @GetMapping("/getSingleEmployee/{id}")
+    public ResponseEntity<EmployeeDto> getEmployeeById(@PathVariable Long id) {
+        EmployeeDto employeeDto = employeeService.getEmployeeById(id);
+        return ResponseEntity.ok(employeeDto);
+    }
+
+    @PostMapping("/createNewEmployee")
+    public ResponseEntity<EmployeeDto> createNewEmployee(@RequestBody EmployeeDto employeeDto) {
+        EmployeeDto createdEmployeeDto = employeeService.createNewEmployee(employeeDto);
+        return new ResponseEntity<>(createdEmployeeDto, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/updateEmployee/{id}")
+    public ResponseEntity<EmployeeDto> updateEmployee(@PathVariable Long id, @RequestBody EmployeeDto employeeDto) {
+        EmployeeDto updatedEmployee = employeeService.updateEmployee(id, employeeDto);
+        return ResponseEntity.ok(updatedEmployee);
+    }
+
+    @DeleteMapping("/deleteEmployee/{id}")
+    public ResponseEntity<Void> deleteEmployee(@PathVariable Long id) {
+        employeeService.deleteEmployee(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/patchEmployee/{id}")
+    public ResponseEntity<EmployeeDto> patchEmployee(@PathVariable Long id, @RequestBody EmployeeDto employeeDto) {
+        EmployeeDto patchedEmployee = employeeService.patchEmployee(id, employeeDto);
+        return ResponseEntity.ok(patchedEmployee);
+    }
+
+    @GetMapping("/getAllEmployees")
+    public ResponseEntity<List<EmployeeDto>> getAllEmployees() {
+        List<EmployeeDto> employees = employeeService.getAllEmployees();
+        return ResponseEntity.ok(employees);
+    }
+}
