@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping(&quot;/employees&quot;)
 @RequiredArgsConstructor
@@ -16,26 +18,38 @@ public class EmployeeController {
 
     @GetMapping(&quot;/getSingleEmployee/{id}&quot;)
     public ResponseEntity&lt;EmployeeDto&gt; getEmployeeById(@PathVariable Long id) {
-<span class="nc" id="L19">        EmployeeDto employeeDto = employeeService.getEmployeeById(id);</span>
-<span class="nc" id="L20">        return ResponseEntity.ok(employeeDto);</span>
+<span class="nc" id="L21">        EmployeeDto employeeDto = employeeService.getEmployeeById(id);</span>
+<span class="nc" id="L22">        return ResponseEntity.ok(employeeDto);</span>
     }
 
     @PostMapping(&quot;/createNewEmployee&quot;)
     public ResponseEntity&lt;EmployeeDto&gt; createNewEmployee(@RequestBody EmployeeDto employeeDto) {
-<span class="nc" id="L25">        EmployeeDto createdEmployeeDto = employeeService.createNewEmployee(employeeDto);</span>
-<span class="nc" id="L26">        return new ResponseEntity&lt;&gt;(createdEmployeeDto, HttpStatus.CREATED);</span>
+<span class="nc" id="L27">        EmployeeDto createdEmployeeDto = employeeService.createNewEmployee(employeeDto);</span>
+<span class="nc" id="L28">        return new ResponseEntity&lt;&gt;(createdEmployeeDto, HttpStatus.CREATED);</span>
     }
 
     @PutMapping(&quot;/updateEmployee/{id}&quot;)
     public ResponseEntity&lt;EmployeeDto&gt; updateEmployee(@PathVariable Long id, @RequestBody EmployeeDto employeeDto) {
-<span class="nc" id="L31">        EmployeeDto updatedEmployee = employeeService.updateEmployee(id, employeeDto);</span>
-<span class="nc" id="L32">        return ResponseEntity.ok(updatedEmployee);</span>
+<span class="nc" id="L33">        EmployeeDto updatedEmployee = employeeService.updateEmployee(id, employeeDto);</span>
+<span class="nc" id="L34">        return ResponseEntity.ok(updatedEmployee);</span>
     }
 
     @DeleteMapping(&quot;/deleteEmployee/{id}&quot;)
     public ResponseEntity&lt;Void&gt; deleteEmployee(@PathVariable Long id) {
-<span class="nc" id="L37">        employeeService.deleteEmployee(id);</span>
-<span class="nc" id="L38">        return ResponseEntity.noContent().build();</span>
+<span class="nc" id="L39">        employeeService.deleteEmployee(id);</span>
+<span class="nc" id="L40">        return ResponseEntity.noContent().build();</span>
+    }
+
+    @PatchMapping(&quot;/patchEmployee/{id}&quot;)
+    public ResponseEntity&lt;EmployeeDto&gt; patchEmployee(@PathVariable Long id, @RequestBody EmployeeDto employeeDto) {
+<span class="nc" id="L45">        EmployeeDto patchedEmployee = employeeService.patchEmployee(id, employeeDto);</span>
+<span class="nc" id="L46">        return ResponseEntity.ok(patchedEmployee);</span>
+    }
+
+    @GetMapping(&quot;/getAllEmployees&quot;)
+    public ResponseEntity&lt;List&lt;EmployeeDto&gt;&gt; getAllEmployees() {
+<span class="nc" id="L51">        List&lt;EmployeeDto&gt; employees = employeeService.getAllEmployees();</span>
+<span class="nc" id="L52">        return ResponseEntity.ok(employees);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
